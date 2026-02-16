@@ -11,6 +11,8 @@ def main():
 
     while x < 10:
         log_state()
+        pygame.time.Clock()
+        dt = 0
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -18,6 +20,8 @@ def main():
 
         screen.fill("black")
         pygame.display.flip()
+
+        dt = pygame.time.Clock().tick(60) / 1000
 
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
